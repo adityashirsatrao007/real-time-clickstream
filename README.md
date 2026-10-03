@@ -2,9 +2,9 @@
 
 # Real-Time Clickstream Pipeline
 
-**Kafka + Spark Structured Streaming — session analytics at 10K events/sec.**
+**Kafka + Spark Structured Streaming — real-time session analytics.**
 
-> **⚡ Impact:** sustained throughput of **10K events/sec** · end-to-end **p99 latency < 500 ms** · full-session analytics in Spark Structured Streaming
+> **⚡ Impact:** full-session analytics in Spark Structured Streaming · throughput, p99 latency and drop-rate reported by the **--benchmark** mode
 
 Apache Kafka · Spark Structured Streaming · Docker Compose
 
