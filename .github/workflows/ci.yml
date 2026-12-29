@@ -22,5 +22,5 @@ jobs:
           python -c "import yaml; d=yaml.safe_load(open('docker-compose.yml')); assert set(d['services']) == {'zookeeper','kafka','spark','producer'}, d['services']; print('compose OK:', sorted(d['services']))"
       - name: Unit test generator
         run: |
-          pip install kafka-python
-          python -c "import ast; ast.parse(open('producer/click_generator.py').read()); print('generator AST OK')"
+          pip install kafka-python pytest
+          python -m pytest tests -v
