@@ -2,9 +2,9 @@
 
 # Real-Time Clickstream Pipeline
 
-**Kafka + Spark Structured Streaming — real-time session analytics.**
+**Kafka + Spark Structured Streaming — real-time clickstream analytics.**
 
-> **⚡ Impact:** full-session analytics in Spark Structured Streaming · throughput, p99 latency and drop-rate reported by the **--benchmark** mode
+> **⚡ Impact:** windowed analytics in Spark Structured Streaming · page counts, unique users and high-activity alerts from Kafka events
 
 Apache Kafka · Spark Structured Streaming · Docker Compose
 
@@ -20,10 +20,9 @@ A streaming clickstream analyzer. A producer simulates web click events into **K
 
 ## Features
 
-- **Real-time aggregation** — tumbling-window sessionization, top-page ranking
+- **Real-time aggregation** — page counts and unique users over sliding 10-second windows
 - **Late-data handling** — watermarking + output modes for out-of-order events
 - **Anomaly detection** — spike detection in events-per-user
-- **Benchmarkable** — `--benchmark` mode reports throughput and p99 end-to-end latency
 - **One-command infra** — Kafka, Zookeeper, and Spark via Docker Compose
 
 ## Architecture
@@ -60,16 +59,26 @@ docker compose run producer python /app/producer/click_generator.py --rate 1000 
 
 ## Benchmarks
 
-Run the generator with `--benchmark` and read the job's progress report to capture:
-- Throughput (events/sec consumed)
-- p99 end-to-end latency (produce → aggregate → output)
-- Late/watermark-dropped event rate
+No benchmark results are published yet. The generator prints the rate it achieved
+when it finishes. For the consumer side, record these from the Spark UI:
+
+- Throughput (events per second consumed)
+- p99 end-to-end latency (produce, aggregate, output)
+- Rate of events dropped by the watermark
+
+## Tests
+
+```bash
+pip install kafka-python pytest
+python -m pytest tests
+```
 
 ## Project layout
 
 ```
 producer/      clickstream simulator (Kafka producer)
 streaming/     Spark Structured Streaming job
+tests/         generator tests, including a check against the Spark schema
 docker-compose.yml  Kafka + Zookeeper + Spark + producer
 ```
 
